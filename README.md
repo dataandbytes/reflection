@@ -49,11 +49,14 @@ Then visit `http://localhost:8000`.
    ```
 
 3. On GitHub: **Settings → Pages → Build and deployment**. Set **Source** to
-   *Deploy from a branch*, pick **main** / **/ (root)**, and save.
-4. After a minute it's live at
+   *GitHub Actions*.
+4. Open the **Actions** tab, choose **CI**, and click **Run workflow**. (The run
+   from your first push will have failed, because Pages wasn't on yet.)
+5. After a minute it's live at
    `https://<your-username>.github.io/reflection/`.
 
-The `.nojekyll` file tells GitHub Pages to serve the files as-is.
+From then on, every push to `main` runs the tests and publishes the site only if
+they pass. If they fail, the version already online stays up.
 
 ## Writing your own questions
 
@@ -70,7 +73,9 @@ With Node 22 or newer, and nothing to install:
 node --test
 ```
 
-GitHub runs them on every pull request and every push to `main`.
+GitHub runs them, plus a syntax check, on every pull request and every push to
+`main`. The site isn't published unless they pass. The workflow is in
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 
 ## License
 
