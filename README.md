@@ -64,11 +64,13 @@ describe, trace, or reckon with something, not just name it.
 
 ## Tests
 
-With Node 20 or newer, and nothing to install:
+With Node 22 or newer, and nothing to install:
 
 ```bash
 node --test
 ```
+
+GitHub runs them on every pull request and every push to `main`.
 
 ## License
 

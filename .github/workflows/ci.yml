@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      # The tests don't run sw.js or pwa.js, so at least catch syntax errors.
+      - name: Check syntax
+        run: |
+          for file in sw.js js/*.js; do
+            node --check "$file"
+          done
+
+      - name: Test
+        run: node --test
