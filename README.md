@@ -1,3 +1,4 @@
+[![CI](https://github.com/dataandbytes/reflection/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dataandbytes/reflection/actions/workflows/ci.yml)
 # Reflection
 
 One deep question a day, at a time you choose.
