@@ -12,11 +12,20 @@ thoughts.
   pick up your pen.
 - **A time you choose.** Pick a time and the app hands you a recurring
   calendar reminder — it lives in your own calendar, not here.
-- **Nothing saved.** Your reflections never touch the app. The only thing kept
-  on your device is which questions you've already seen, so you don't repeat.
+- **Roll for it, if you like.** Tap the die and each day starts with one roll of
+  a twelve-sided die, a side for each category. One roll a day, no second tries.
+- **Nothing saved.** Your reflections never touch the app. The only things kept
+  on your device are which questions you've already seen, so you don't repeat,
+  and whether the die is on.
 
 It's plain HTML, CSS and JavaScript — no build step, no dependencies, no
 backend. That's what makes "nothing saved" honest.
+
+The app makes no requests to anyone but the site hosting it. The typeface,
+[Inter](https://rsms.me/inter/), is bundled in `fonts/`. It covers Latin
+scripts; questions in other scripts show in your system font.
+
+Light and dark follow your device's setting.
 
 ## Run it locally
 
@@ -53,6 +62,15 @@ All questions live in [`js/questions.js`](js/questions.js) as a list of
 is in the list. Each one is written to resist a one-word answer: it asks you to
 describe, trace, or reckon with something, not just name it.
 
+## Tests
+
+With Node 20 or newer, and nothing to install:
+
+```bash
+node --test
+```
+
 ## License
 
-MIT — see [`LICENSE`](LICENSE).
+MIT — see [`LICENSE`](LICENSE). Inter is under the SIL Open Font License — see
+[`fonts/OFL.txt`](fonts/OFL.txt).

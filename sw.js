@@ -1,16 +1,17 @@
 /* Service worker for Reflection.
-   Same-origin pages/assets: network-first (so pushed updates show up),
-   falling back to cache when you're offline. Cross-origin fonts:
-   cache-first (they never change). Bump CACHE to force a refresh. */
+   Network-first (so pushed updates show up), falling back to cache when
+   you're offline. Bump CACHE to force a refresh. */
 
-const CACHE = "reflection-v1";
+const CACHE = "reflection-v2";
 const CORE = [
   "./",
   "index.html",
   "about.html",
   "css/style.css",
+  "fonts/inter-latin.woff2",
   "js/questions.js",
   "js/app.js",
+  "js/die.js",
   "js/pwa.js",
   "manifest.webmanifest",
   "icons/icon-192.png",
@@ -37,27 +38,9 @@ self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
 
-  const url = new URL(req.url);
-  const crossOrigin = url.origin !== self.location.origin;
+  if (new URL(req.url).origin !== self.location.origin) return;
 
-  // Fonts (Fontshare): cache-first — fetch once, then serve locally forever.
-  if (crossOrigin) {
-    e.respondWith(
-      caches.match(req).then((cached) =>
-        cached ||
-        fetch(req).then((res) => {
-          if (res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(req, copy));
-          }
-          return res;
-        }).catch(() => cached)
-      )
-    );
-    return;
-  }
-
-  // Same-origin: network-first, fall back to cache (and to the app shell
+  // Network-first, fall back to cache (and to the app shell
   // for navigations) when offline.
   e.respondWith(
     fetch(req)

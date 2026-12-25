@@ -5,20 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>How it works — Reflection</title>
   <meta name="description" content="How to use Reflection: one deep question a day, answered on paper. No account, nothing saved." />
-  <meta name="theme-color" content="#f6f4ee" />
+  <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#171512" media="(prefers-color-scheme: dark)" />
 
   <!-- Install as an app (PWA). -->
   <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Reflection" />
 
-  <link rel="preconnect" href="https://api.fontshare.com" />
-  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
-  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700,800&display=swap" rel="stylesheet" />
-
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -56,6 +55,11 @@
           <p>
             Open the app, read it, and let it sit. That's the whole screen. Nothing
             to tap through, nothing to scroll.
+          </p>
+          <p>
+            If you'd rather leave it to chance, tap the die at the top. From then on you roll
+            for each day's question. It has twelve sides, one for each part of a life below.
+            You get one roll a day, and you keep what it gives you.
           </p>
         </div>
       </div>
@@ -126,12 +130,12 @@
         <div>
           <h2>Nothing is saved</h2>
           <p>
-            No sign-up, no server. The one thing your device keeps is a short list of which
-            questions you've seen, so you don't get the same one twice. Not your answers.
-            Nothing about you.
+            No sign-up, no server. Your device keeps a short list of which questions you've
+            seen, so you don't get the same one twice, and whether you've turned the die on.
+            Not your answers. Nothing about you.
           </p>
           <p>
-            Clear your browser data and even that list is gone. The only record this leaves
+            Clear your browser data and even that is gone. The only record this leaves
             is the one you write in ink.
           </p>
         </div>
